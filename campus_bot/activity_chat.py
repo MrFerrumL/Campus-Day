@@ -1,6 +1,6 @@
 """Steps and activity in the Telegram chat.
 
-/steps 10000, /activity бег 5 км 30 мин and /weight 105 178 write at once. A plain message
+/steps 10000, /activity бег 5 км 30 мин and /weight 80 180 write at once. A plain message
 such as «пробежал 5 км за 30 минут» or «прошёл 10 тыс шагов» gets the burn and a
 «Записать» button, so a passing remark never lands in the diary by itself.
 """
@@ -19,7 +19,7 @@ LEAD = re.compile(r'^\s*(?:я\s+)?(?:прош[её]л|прошла|пробеж�
                   r'сделал\w*|отходил\w*|гулял\w*|погулял\w*|шаги|шагов|бег|гребля|йога|растяжка)(?![а-я])', re.I)
 NOT_DONE = re.compile(r'(?<![а-я])(?:надо|нужно|буду|будет|завтра|послезавтра|хочу|план\w*|напомни\w*|бы|'
                       r'конспект\w*|лаб\w*|дз|домашк\w*|курс\w*|задач\w*|тест\w*)(?![а-я])', re.I)
-HINT = 'Примеры: /steps 10000 · /activity бег 5 км 30 мин · /activity зал 1,5 часа · /weight 105 178'
+HINT = 'Примеры: /steps 10000 · /activity бег 5 км 30 мин · /activity зал 1,5 часа · /weight 80 180'
 
 
 def journal(bot):
@@ -28,7 +28,7 @@ def journal(bot):
 
 def weight_note(bot):
     settings = bot.store.get('wellness_settings', {}) or {}
-    return '' if settings.get('weight_kg') else '\nУкажите вес, чтобы считать расход: /weight 105 178 (вес и рост).'
+    return '' if settings.get('weight_kg') else '\nУкажите вес, чтобы считать расход: /weight 80 180 (вес и рост).'
 
 
 def day_line(bot, now):
@@ -59,7 +59,7 @@ async def command(bot, cmd, args):
         if cmd == '/weight':
             parts = args.replace(',', '.').split()
             if not 1 <= len(parts) <= 2:
-                raise ValueError('Пример: /weight 105 178 — вес в кг и рост в см.')
+                raise ValueError('Пример: /weight 80 180 — вес в кг и рост в см.')
             body = dict(weight_kg=parts[0], **({'height_cm': parts[1]} if len(parts) == 2 else {}))
             journal(bot).mutate('wellness-settings', body, now)
             await bot.reply(f'⚖️ Сохранено: {parts[0]} кг' + (f', {parts[1]} см' if len(parts) == 2 else '') + '. Расход теперь считается по этому весу.')
